@@ -38,7 +38,7 @@ elseif (-not (Test-Path -LiteralPath $nodeExe)) {
 if (-not (Test-Path -LiteralPath $nodeExe)) { throw "Node.js was not found at $nodeExe" }
 if (-not (Test-Path -LiteralPath $npmCmd)) { throw "npm was not found at $npmCmd" }
 
-Set-Location -LiteralPath $PSScriptRoot
+$env:PATH = "$(Split-Path $nodeExe);$env:PATH"; Set-Location -LiteralPath $PSScriptRoot
 if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules/typescript'))) {
     Write-Host 'Installing the project packages locally...'
     & $npmCmd install
