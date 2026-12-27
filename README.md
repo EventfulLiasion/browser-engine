@@ -1,6 +1,6 @@
 # ⚡ Titan Browser
 
-Titan now launches as a Windows desktop browser powered by Microsoft's WebView2 (the Chromium-based Edge engine). YouTube and other modern sites render inside Titan's own window. The original TypeScript browser-engine demo remains available with `npm run dev:web`.
+Titan now launches as a Windows desktop browser powered by Microsoft's WebView2 (the Chromium-based Edge engine). YouTube and other modern sites render inside Titan's own window. The original TypeScript browser-engine demo remains available with `powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-TitanWeb.ps1`.
 
 ## Run Titan on Windows
 
@@ -8,13 +8,13 @@ Titan's desktop app requires the **.NET 10 SDK**. Node.js is not needed for the 
 
 The desktop app uses WebView2 for modern websites and stores its profile in `%LOCALAPPDATA%\TitanBrowser\WebView2`.
 
-## Run the TypeScript browser engine on Windows (requires Node.js 20+)
+## Run the TypeScript browser engine on Windows
 
 ```powershell
-npm run dev:web
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-TitanWeb.ps1
 ```
 
-Install Node.js 20 or newer from https://nodejs.org/en/download/ (npm is included), then reopen PowerShell. In the folder containing package.json, run npm install first. After npm run dev:web starts, open the local URL printed by the server. This custom engine is a learning project and does not implement Chromium's full web platform; use the desktop app for real websites.
+Use the launcher command above, or double-click Run-TitanWeb.bat. no global Node install is needed. It downloads and checksum-verifies Node.js into your user profile and installs the project packages on first run. Internet is needed for those initial downloads; later launches reuse the cache. The launcher opens the local URL when the server is ready. This custom engine is a learning project and does not implement Chromium's full web platform; use the desktop app for real websites.
 
 ## TypeScript engine
 
