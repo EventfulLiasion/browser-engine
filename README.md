@@ -8,13 +8,13 @@ Titan's desktop app requires the **.NET 10 SDK**. Node.js is not needed for the 
 
 The desktop app uses WebView2 for modern websites and stores its profile in `%LOCALAPPDATA%\TitanBrowser\WebView2`.
 
-## Run the original TypeScript engine demo
+## Run the TypeScript browser engine on Windows (requires Node.js 20+)
 
 ```powershell
 npm run dev:web
 ```
 
-Then open the local URL printed by the server. This custom engine is a learning project and does not implement Chromium's full web platform; use the desktop app for real websites.
+Install Node.js 20 or newer from https://nodejs.org/en/download/ (npm is included), then reopen PowerShell. In the folder containing package.json, run npm install first. After npm run dev:web starts, open the local URL printed by the server. This custom engine is a learning project and does not implement Chromium's full web platform; use the desktop app for real websites.
 
 ## TypeScript engine
 
