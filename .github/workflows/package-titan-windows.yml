@@ -1,0 +1,36 @@
+name: Build Titan for Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish self-contained desktop app
+        run: dotnet publish Titan.Desktop/Titan.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - name: Add launcher and package
+        shell: pwsh
+        run: |
+          Copy-Item -LiteralPath "Start Titan.bat" -Destination "publish/Start Titan.bat"
+          Compress-Archive -Path "publish/*" -DestinationPath "Titan-Windows-x64.zip" -Force
+      - name: Publish latest Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view titan-windows-latest *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create titan-windows-latest "Titan-Windows-x64.zip" --target "${{ github.sha }}" --title "Titan for Windows (latest)" --notes "Self-contained Windows x64 desktop build. Extract the ZIP and run Start Titan.bat. Microsoft Edge WebView2 Runtime is required." --prerelease
+          } else {
+            gh release upload titan-windows-latest "Titan-Windows-x64.zip" --clobber
+          }
