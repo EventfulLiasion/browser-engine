@@ -2,22 +2,11 @@
 
 Titan now launches as a Windows desktop browser powered by Microsoft's WebView2 (the Chromium-based Edge engine). YouTube and other modern sites render inside Titan's own window. The original TypeScript browser-engine demo remains available with `npm run dev:web`.
 
-## Run Titan (Windows)
+## Run Titan on Windows
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Node.js](https://nodejs.org/), then run:
+Titan's desktop app requires the **.NET 10 SDK**. Node.js is not needed for the desktop app. Install the Windows x64 SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0), then open the extracted project folder and double-click `Start Titan.bat`. The first launch needs internet access so .NET can restore the WebView2 package. Windows needs the Microsoft Edge WebView2 Runtime; it is usually already present, and can be installed from Microsoft's [Evergreen Runtime page](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-```powershell
-cd C:\Users\KIIT\Downloads\youtube-productivity-filter-fixed\browser-engine
-npm run dev
-```
-
-Or double-click `Start Titan.bat` in the project folder.
-
-Titan opens your last session (or YouTube the first time) in its own window. It uses the installed Microsoft Edge WebView2 runtime and keeps cookies, sign-ins, and site data in `%LOCALAPPDATA%\TitanBrowser\WebView2`.
-
-The desktop shell includes multiple tabs with adaptive widths, tab restore, popups opened as tabs, a search start page, bookmarks bar, persistent history, an in-app recent downloads list, page find, print, fullscreen video, zoom, and DevTools. Useful shortcuts: `Ctrl+T` new tab, `Ctrl+N` new window, `Ctrl+W` close tab, `Ctrl+Shift+T` reopen tab, `Ctrl+L` address bar, `Ctrl+D` bookmark, `Ctrl+H` history, `Ctrl+J` downloads, `Ctrl+F` find, `Ctrl+Tab` switch tabs, `Ctrl+1`–`Ctrl+8` select tabs, `Ctrl+9` last tab, `F12` DevTools.
-
-Titan is a Chromium-powered browser shell, not a full Chrome distribution: Chrome extensions, Google account sync, and Chrome's password manager are not included.
+The desktop app uses WebView2 for modern websites and stores its profile in `%LOCALAPPDATA%\TitanBrowser\WebView2`.
 
 ## Run the original TypeScript engine demo
 
